@@ -1,0 +1,294 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink: #d48a96;
+  --pink-dark: #812834;
+  --cream: #fbead6;
+  --text: #2e3d0d;
+  --border: #e5bca9;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.5;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* Кнопки */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+  text-decoration: none;
+}
+.btn--primary { background: var(--pink); color: #fff; }
+.btn--primary:hover { background: var(--pink-dark); }
+.btn--lg { padding: 14px 32px; font-size: 17px; }
+
+/* Шапка */
+.header {
+  background: #d48a96;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+}
+.logo {
+  font-size: 22px; font-weight: 700; color: var(--pink-dark);
+  text-decoration: none; letter-spacing: .5px;
+}
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a { color: var(--text); text-decoration: none; font-weight: 500; }
+.nav a:hover { color: var(--cream); }
+
+/* Герой */
+.hero {
+  padding: 90px 0 80px;
+  text-align: center;
+  background: linear-gradient(180deg, #fbead6 0%, #e5bca9 100%);
+}
+.hero h1 { font-size: 42px; margin-bottom: 16px; }
+.hero p { font-size: 18px; color: #6b555a; max-width: 560px; margin: 0 auto 30px; }
+
+/* Работы */
+.works { padding: 70px 0; }
+.works h2 { font-size: 32px; text-align: center; }
+.section-subtitle { text-align: center; color: #8a7378; margin: 8px 0 40px; }
+
+.works__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+.work-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  display: block;
+  box-shadow: 0 6px 20px rgba(0,0,0,.06);
+}
+.work-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+.work-card:hover img { transform: scale(1.07); }
+.work-card__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgb(83, 0, 35), transparent 60%);
+  color: #fff;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 18px;
+  transition: background .3s;
+}
+.work-card__overlay h3 { font-size: 20px; }
+.work-card__overlay span { font-size: 14px; opacity: .9; }
+.work-card:hover .work-card__overlay {
+  background: linear-gradient(to top, rgba(232,93,138,.75), transparent 70%);
+}
+
+
+
+
+.work-card-long {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  display: block;
+  box-shadow: 0 6px 20px rgba(0,0,0,.06);
+}
+.work-card-long img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+.work-card-long:hover img { transform: scale(1.07); }
+.work-card-long__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgb(83, 0, 35), transparent 60%);
+  color: #fff;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 18px;
+  transition: background .3s;
+}
+.work-card-long__overlay h3 { font-size: 20px; }
+.work-card-long__overlay span { font-size: 14px; opacity: .9; }
+.work-card-long:hover .work-card-long__overlay {
+  background: linear-gradient(to top, rgba(232,93,138,.75), transparent 70%);
+}
+
+/* Подвал */
+.footer {
+  background: #d48a96;
+  border-top: 1px solid var(--border);
+  padding: 26px 0;
+  text-align: center;
+  color: #8a7378;
+  font-size: 14px;
+}
+
+/* Модальное окно */
+.modal {
+  position: fixed; inset: 0;
+  display: none;
+  align-items: center; justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal.is-open { display: flex; }
+.modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(3px);
+}
+.modal__content {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px 34px;
+  width: 100%; max-width: 480px;
+  max-height: 92vh; overflow-y: auto;
+  animation: pop .25s ease;
+}
+@keyframes pop {
+  from { transform: scale(.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal__close {
+  position: absolute; top: 14px; right: 16px;
+  background: none; border: none;
+  font-size: 28px; line-height: 1; color: #b09aa0;
+  cursor: pointer;
+}
+.modal__close:hover { color: var(--pink); }
+.modal__content h2 { margin-bottom: 6px; }
+.modal__subtitle { color: #8a7378; font-size: 14px; margin-bottom: 22px; }
+
+#orderForm label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+#orderForm select,
+#orderForm input,
+#orderForm textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  background: var(--cream);
+  transition: border .2s;
+}
+#orderForm select:focus,
+#orderForm input:focus,
+#orderForm textarea:focus {
+  outline: none;
+  border-color: var(--pink);
+  background: #fff;
+}
+#orderForm textarea { resize: vertical; }
+#orderForm .btn { width: 100%; margin-top: 6px; }
+
+.form-status { margin-top: 14px; font-size: 14px; text-align: center; }
+.form-status.is-success { color: #2e9e6b; }
+.form-status.is-error { color: #d33a3a; }
+
+/* Адаптив */
+@media (max-width: 700px) {
+  .header__inner { height: auto; padding: 14px 0; flex-wrap: wrap; gap: 12px; }
+  .nav { gap: 14px; flex-wrap: wrap; }
+  .hero { padding: 60px 0; }
+  .hero h1 { font-size: 30px; }
+  .modal__content { padding: 28px 22px; }
+}
+
+/* ===== Блок «Наши вкусы» ===== */
+.flavors {
+  padding: 20px 0 70px;
+}
+.flavors__block {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 30px;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.04);
+}
+.flavors__block h3 {
+  font-size: 20px;
+  margin-bottom: 16px;
+  color: var(--pink-dark);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+.chips li {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-size: 15px;
+  color: var(--text);
+  transition: background .2s, border-color .2s, transform .15s;
+}
+.chips li:hover {
+  background: #fde9ef;
+  border-color: var(--pink);
+  transform: translateY(-2px);
+}
+
+/* Таблица начинок для тортов */
+.flavors__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.flavors__table th,
+.flavors__table td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.flavors__table th {
+  color: #8a7378;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.flavors__table tr:last-child td { border-bottom: none; }
+.flavors__table td:first-child { font-weight: 500; }
+
+/* Заметка под блоком */
+.flavors__note {
+  text-align: center;
+  color: #8a7378;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .flavors__block { padding: 22px 18px; }
+  .flavors__table { font-size: 14px; }
+  .flavors__table th,
+  .flavors__table td { padding: 9px 8px; }
+}

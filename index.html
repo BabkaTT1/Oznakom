@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сладкая мастерская — кондитерская собственного производства</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Мастерская 80085</a>
+      <nav class="nav">
+        <a href="cakes.html">Торты</a>
+        <a href="cupcakes.html">Капкейки</a>
+        <a href="cookies.html">Печенье</a>
+        <button class="btn btn--primary" id="openOrder">Оформить заказ</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Герой -->
+  <section class="hero">
+    <div class="container">
+      <h1>Кондитерская собственного производства</h1>
+      <p>Торты, капкейки и печенье ручной работы из натуральных ингредиентов. Готовим под заказ с любовью и не только.</p>
+      <button class="btn btn--primary btn--lg" id="openOrderHero">Оформить заказ</button>
+    </div>
+  </section>
+
+  <!-- Примеры работ -->
+  <section class="works">
+    <div class="container">
+      <h2>Наши работы</h2>
+      <p class="section-subtitle">Нажмите на категорию, чтобы посмотреть больше</p>
+
+      <div class="works__grid">
+
+        <!-- Торты -->
+        <a href="cakes.html" class="work-card">
+          <img src="images/boobs2.jpg" alt="Торт ручной работы">
+          <div class="work-card__overlay">
+            <h3>Торты</h3>
+            <span>Смотреть →</span>
+          </div>
+        </a>
+
+
+        <!-- Капкейки -->
+        <a href="cupcakes.html" class="work-card">
+          <img src="images/cupcakes3.jpg" alt="Капкейки">
+          <div class="work-card__overlay">
+            <h3>Капкейки</h3>
+            <span>Смотреть →</span>
+          </div>
+        </a>
+
+
+        <!-- Печенье -->
+        <a href="cookies.html" class="work-card">
+          <img src="images/cookies1.jpg" alt="Печенье ручной работы">
+          <div class="work-card__overlay">
+            <h3>Печенье</h3>
+            <span>Смотреть →</span>
+          </div>
+        </a>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <p>Мастерская 80085. Кондитерская собственного производства. Делаем всё лапками.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно заказа -->
+  <div class="modal" id="orderModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__content" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <button class="modal__close" data-close aria-label="Закрыть">×</button>
+
+      <h2 id="orderTitle">Оформить заказ</h2>
+      <p class="modal__subtitle">Оставьте заявку — мы свяжемся с вами и обсудим детали</p>
+
+      <form id="orderForm" novalidate>
+        <label>
+          Категория изделия
+          <select name="category" required>
+            <option value="">— выберите —</option>
+            <option value="Торт">Торт</option>
+            <option value="Капкейки">Капкейки</option>
+            <option value="Печенье">Печенье</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </label>
+
+        <label>
+          Email
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </label>
+
+        <label>
+          Телефон
+          <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+        </label>
+
+        <label>
+          Описание заказа
+          <textarea name="description" rows="4" placeholder="Например: торт на 10 человек, шоколадный, с надписью «С днём рождения!»" required></textarea>
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--lg">Отправить заявку</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
