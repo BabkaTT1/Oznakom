@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор цены — Сладкая мастерская</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Сладкая мастерская</a>
+      <nav class="nav">
+        <a href="cakes.html">Торты</a>
+        <a href="cupcakes.html">Капкейки</a>
+        <a href="cookies.html">Печенье</a>
+        <a href="calculator.html">Калькулятор</a>
+        <button class="btn btn--primary" id="openOrder">Оформить заказ</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="calc">
+    <div class="container">
+      <h2>Калькулятор стоимости</h2>
+      <p class="calc__subtitle">Укажите параметры — мы посчитаем ориентировочную цену</p>
+
+      <div class="calc__layout">
+
+        <!-- Параметры -->
+        <div class="calc__panel">
+          <h3>Параметры заказа</h3>
+
+          <div class="calc__field">
+            <label for="calcCategory">Категория изделия</label>
+            <select id="calcCategory">
+              <option value="cake">Торт</option>
+              <option value="cupcake">Капкейки</option>
+              <option value="cookie">Печенье</option>
+            </select>
+          </div>
+
+          <!-- Торт -->
+          <div class="calc__field calc-cake">
+            <label for="calcWeight">Вес торта (кг)</label>
+            <input type="number" id="calcWeight" min="1" max="20" step="0.5" value="2">
+          </div>
+
+          <!-- Капкейки -->
+          <div class="calc__field calc-cupcake" style="display:none;">
+            <label for="calcCupcakeQty">Количество капкейков (шт.)</label>
+            <input type="number" id="calcCupcakeQty" min="6" max="200" step="1" value="12">
+          </div>
+
+          <!-- Печенье -->
+          <div class="calc__field calc-cookie" style="display:none;">
+            <label for="calcCookieQty">Количество печенья (шт.)</label>
+            <input type="number" id="calcCookieQty" min="10" max="500" step="1" value="30">
+          </div>
+
+          <div class="calc__field">
+            <label>Сложность вкуса</label>
+            <div class="calc__options">
+              <input type="radio" name="flavor" id="f1" value="1" checked>
+              <label for="f1">Классический</label>
+
+              <input type="radio" name="flavor" id="f2" value="1.2">
+              <label for="f2">Насыщенный</label>
+
+              <input type="radio" name="flavor" id="f3" value="1.45">
+              <label for="f3">Премиум</label>
+            </div>
+          </div>
+
+          <div class="calc__field">
+            <label>Дополнительно</label>
+            <div class="calc__checks">
+              <label><input type="checkbox" id="chDecor" data-add="15"> Сложный декор (+15%)</label>
+              <label><input type="checkbox" id="chInscription" data-add="500"> Надпись на заказ (+500 ₽)</label>
+              <label><input type="checkbox" id="chBerries" data-add="700"> Свежие ягоды (+700 ₽)</label>
+              <label><input type="checkbox" id="chPack" data-add="400"> Подарочная упаковка (+400 ₽)</label>
+              <label><input type="checkbox" id="chUrgent" data-add="20"> Срочный заказ, менее 3 дней (+20%)</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Результат -->
+        <div class="calc__panel calc__result">
+          <h3>Примерная стоимость</h3>
+          <div class="calc__price" id="calcPrice">0 ₽</div>
+          <p class="calc__price-note">Расчёт ориентировочный. Точную цену подтвердим после обсуждения деталей.</p>
+
+          <ul class="calc__breakdown" id="calcBreakdown"></ul>
+
+          <button class="btn btn--primary btn--lg" id="calcOrder" style="width:100%;">
+            Оформить заказ
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Сладкая мастерская. Кондитерская собственного производства.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно заказа -->
+  <div class="modal" id="orderModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__content" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <button class="modal__close" data-close aria-label="Закрыть">×</button>
+      <h2 id="orderTitle">Оформить заказ</h2>
+      <p class="modal__subtitle">Оставьте заявку — мы свяжемся с вами и обсудим детали</p>
+      <form id="orderForm" novalidate>
+        <label>
+          Категория изделия
+          <select name="category" required>
+            <option value="">— выберите —</option>
+            <option value="Торт">Торт</option>
+            <option value="Капкейки">Капкейки</option>
+            <option value="Печенье">Печенье</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </label>
+        <label>Email <input type="email" name="email" placeholder="you@example.com" required></label>
+        <label>Телефон <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required></label>
+        <label>Описание заказа
+          <textarea name="description" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary btn--lg">Отправить заявку</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="calculator.js"></script>
+</body>
+</html>
