@@ -48,9 +48,7 @@ form.addEventListener('submit', async (e) => {
     return;
   }
 
-  // Здесь можно отправить данные на сервер / в Telegram / на почту
-  // Например: await fetch('/api/order', { method: 'POST', body: JSON.stringify(data) });
-
+  // Здесь можно отправить данные на сервер, когда вернётся брат и даст доступ к нему
   console.log('Заявка:', data);
 
   status.textContent = 'Спасибо! Мы получили заявку и скоро свяжемся с вами.';

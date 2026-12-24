@@ -1,7 +1,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --pink: #d48a96;
+  --pink: #ac5f6c;
   --pink-dark: #812834;
   --cream: #fbead6;
   --text: #2e3d0d;
@@ -154,7 +154,7 @@ body {
 }
 .modal__content {
   position: relative;
-  background: #fff;
+  background: #b3c48d;
   border-radius: 20px;
   padding: 36px 34px;
   width: 100%; max-width: 480px;
@@ -199,7 +199,7 @@ body {
 #orderForm textarea:focus {
   outline: none;
   border-color: var(--pink);
-  background: #fff;
+  background: #c9abab;
 }
 #orderForm textarea { resize: vertical; }
 #orderForm .btn { width: 100%; margin-top: 6px; }
@@ -222,7 +222,7 @@ body {
   padding: 20px 0 70px;
 }
 .flavors__block {
-  background: #fff;
+  background: #b3c48d;
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 28px 30px;
@@ -269,7 +269,7 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .flavors__table th {
-  color: #8a7378;
+  color: #57383f;
   font-weight: 600;
   font-size: 13px;
   text-transform: uppercase;
@@ -281,7 +281,7 @@ body {
 /* Заметка под блоком */
 .flavors__note {
   text-align: center;
-  color: #8a7378;
+  color: #57383f;
   font-size: 14px;
   margin-top: 8px;
 }
@@ -304,7 +304,7 @@ body {
 }
 .calc__subtitle {
   text-align: center;
-  color: #8a7378;
+  color: #47232b;
   margin: 8px 0 36px;
 }
 .calc__layout {
@@ -314,7 +314,7 @@ body {
   align-items: start;
 }
 .calc__panel {
-  background: #fff;
+  background: #b3c48d;
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 28px 30px;
@@ -350,7 +350,7 @@ body {
 .calc__field input[type="number"]:focus {
   outline: none;
   border-color: var(--pink);
-  background: #fff;
+  background: #a5bb8a;
 }
 
 /* Радио-кнопки в виде плашек */
@@ -379,7 +379,7 @@ body {
 .calc__options input[type="radio"]:checked + label {
   background: var(--pink);
   border-color: var(--pink);
-  color: #fff;
+  color: #ffffff;
 }
 .calc__options label:hover {
   border-color: var(--pink);
@@ -420,7 +420,7 @@ body {
 }
 .calc__price-note {
   font-size: 13px;
-  color: #8a7378;
+  color: #4b2930;
   margin-bottom: 20px;
 }
 .calc__breakdown {

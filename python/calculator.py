@@ -1,7 +1,9 @@
+# Первый алгоритм: Расчёт примерной стоимости заказа
+
 BASE_PRICES = {
-    "cake": 900,     
-    "cupcake": 130,   
-    "cookie": 45 
+    "cake": 900,
+    "cupcake": 130,
+    "cookie": 45
 }
 
 MIN_ORDER = {
@@ -41,21 +43,38 @@ def calculate_order(
     inscription: bool = False,
     berries: bool = False,
     pack: bool = False
-) -> dict:
+):
     """
     Возвращает словарь с итоговой суммой и расшифровкой.
-
-    category  — 'cake' | 'cupcake' | 'cookie'
-    quantity  — вес в кг (для торта) или количество штук
-    flavor    — 'classic' | 'rich' | 'premium'
+    При ошибке выводит сообщение через print и возвращает None.
     """
+
+    # Проверка категории
     if category not in BASE_PRICES:
-        raise ValueError(f"Неизвестная категория: {category}")
+        print(f"Ошибка: неизвестная категория '{category}'. "
+              f"Допустимые: {', '.join(BASE_PRICES.keys())}")
+        return None
 
-    qty = max(MIN_ORDER[category], quantity)
+    # Проверка количества
+    if quantity is None or quantity <= 0:
+        print("Ошибка: количество должно быть положительным числом.")
+        return None
+
+    # Проверка минимального объёма
+    if quantity < MIN_ORDER[category]:
+        print(f"Ошибка: минимальный заказ для категории '{category}' — "
+              f"{MIN_ORDER[category]}.")
+        return None
+
+    # Проверка вкуса
+    if flavor not in FLAVOR_MULTIPLIERS:
+        print(f"Ошибка: неизвестный вкус '{flavor}'. "
+              f"Допустимые: {', '.join(FLAVOR_MULTIPLIERS.keys())}")
+        return None
+
+    qty = quantity
     base = qty * BASE_PRICES[category]
-
-    mult = FLAVOR_MULTIPLIERS.get(flavor, 1.0)
+    mult = FLAVOR_MULTIPLIERS[flavor]
     base_with_flavor = base * mult
 
     breakdown = [
@@ -83,10 +102,12 @@ def calculate_order(
         extra += FIXED_EXTRAS["inscription"]
         breakdown.append(("Надпись на заказ",
                           "+" + format_rub(FIXED_EXTRAS["inscription"])))
+
     if berries:
         extra += FIXED_EXTRAS["berries"]
         breakdown.append(("Свежие ягоды",
                           "+" + format_rub(FIXED_EXTRAS["berries"])))
+
     if pack:
         extra += FIXED_EXTRAS["pack"]
         breakdown.append(("Подарочная упаковка",
@@ -102,30 +123,62 @@ def calculate_order(
         "breakdown": breakdown
     }
 
+# Второй алгоритм: Валидация заявки
 
 import re
 
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
 
-def validate_order(data: dict) -> dict:
+def validate_order(data: dict) -> bool:
+    """
+    Проверяет заявку из формы «Оформить заказ».
+    При ошибке выводит сообщение через print и возвращает False.
+    При успехе возвращает True.
+    """
+
+    # Проверка, что data — словарь
+    if not isinstance(data, dict):
+        print("Ошибка: данные заявки должны быть словарём.")
+        return False
+
     category = (data.get("category") or "").strip()
     email = (data.get("email") or "").strip()
     phone = (data.get("phone") or "").strip()
     description = (data.get("description") or "").strip()
 
-    if not category or not email or not phone or not description:
-        return {"ok": False, "message": "Пожалуйста, заполните все поля."}
-    if not EMAIL_RE.match(email):
-        return {"ok": False, "message": "Проверьте адрес электронной почты."}
+    # 1. Заполненность всех полей
+    missing = []
+    if not category:
+        missing.append("категория")
+    if not email:
+        missing.append("email")
+    if not phone:
+        missing.append("телефон")
+    if not description:
+        missing.append("описание")
 
+    if missing:
+        print(f"Ошибка: заполните поля — {', '.join(missing)}.")
+        return False
+
+    # 2. Корректность email
+    if not EMAIL_RE.match(email):
+        print(f"Ошибка: некорректный email '{email}'.")
+        return False
+
+    # 3. Телефон: минимум 10 цифр
     digits = re.sub(r"\D", "", phone)
     if len(digits) < 10:
-        return {"ok": False, "message": "Проверьте номер телефона."}
+        print(f"Ошибка: некорректный телефон '{phone}' — "
+              f"нужно минимум 10 цифр, получено {len(digits)}.")
+        return False
 
-    return {"ok": True, "message": ""}
+    print("Заявка прошла валидацию.")
+    return True
 
 
+# Третий алгоритм: Просмотр работ и вкусов по категории
 
 CATALOG = {
     "cakes": {
@@ -189,10 +242,26 @@ CATALOG = {
     }
 }
 
-def render_category(key: str) -> dict:
+
+def render_category(key: str):
+
+    if not key or not isinstance(key, str):
+        print("Ошибка: ключ категории должен быть непустой строкой.")
+        return None
+
     cat = CATALOG.get(key)
     if not cat:
-        return {}
+        print(f"Ошибка: категория '{key}' не найдена. "
+              f"Допустимые: {', '.join(CATALOG.keys())}")
+        return None
+
+    if not cat.get("works"):
+        print(f"Ошибка: для категории '{key}' не заданы работы.")
+        return None
+
+    if not cat.get("flavors"):
+        print(f"Ошибка: для категории '{key}' не заданы вкусы.")
+        return None
 
     return {
         "title": cat["title"],
@@ -201,26 +270,53 @@ def render_category(key: str) -> dict:
                     for group, items in cat["flavors"].items()}
     }
 
-
 # Пример использования
 if __name__ == "__main__":
-    order = calculate_order(
-        category="cake",
-        quantity=2,
-        flavor="rich",
-        decor=True
-    )
-    print("Расчёт:", order["total_formatted"])
-    for name, value in order["breakdown"]:
-        print(f"  {name}: {value}")
-    request = {
+    print("=== Тест 1: корректный расчёт ===")
+    order = calculate_order("cake", 2, flavor="rich", decor=True)
+    if order:
+        print("Итог:", order["total_formatted"])
+
+    print("\n=== Тест 2: неизвестная категория ===")
+    calculate_order("pie", 1)
+
+    print("\n=== Тест 3: слишком маленький вес ===")
+    calculate_order("cake", 0.5)
+
+    print("\n=== Тест 4: неизвестный вкус ===")
+    calculate_order("cupcake", 12, flavor="mega")
+
+    print("\n=== Тест 5: валидная заявка ===")
+    validate_order({
         "category": "Торт",
         "email": "client@example.com",
         "phone": "+7 (999) 123-45-67",
         "description": "Шоколадный торт на 10 человек"
-    }
-    print("Валидация:", validate_order(request))
+    })
+
+    print("\n=== Тест 6: пустые поля ===")
+    validate_order({"category": "", "email": "", "phone": "", "description": ""})
+
+    print("\n=== Тест 7: некорректный email ===")
+    validate_order({
+        "category": "Торт",
+        "email": "client@",
+        "phone": "+7 (999) 123-45-67",
+        "description": "Торт"
+    })
+
+    print("\n=== Тест 8: короткий телефон ===")
+    validate_order({
+        "category": "Торт",
+        "email": "client@example.com",
+        "phone": "12345",
+        "description": "Торт"
+    })
+
+    print("\n=== Тест 9: корректная категория ===")
     page = render_category("cakes")
-    print("Категория:", page["title"])
-    print("Работ:", len(page["works"]))
-    print("Групп вкусов:", list(page["flavors"].keys()))
+    if page:
+        print("Категория:", page["title"])
+
+    print("\n=== Тест 10: несуществующая категория ===")
+    render_category("pies")
